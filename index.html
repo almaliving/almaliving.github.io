@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alma — Ageing in place, designed</title>
-<meta name="description" content="Alma is a Singapore practice that redesigns homes so people can stay in them. Every assessment is led by a registered Occupational Therapist. We take no contractor commission.">
+<meta name="description" content="Alma redesigns homes in Singapore around the people living in them, so staying is not endurance but ease.">
 <meta name="theme-color" content="#F5F2EB">
-<meta property="og:title" content="Alma — Ageing in place, designed">
-<meta property="og:description" content="The house should change. Not you. A Singapore practice that redesigns homes so people can stay in them.">
+<meta property="og:title" content="Alma">
+<meta property="og:description" content="Your home was designed for the past version of who you were. We redesign it around the person you are and might become.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,9 +29,7 @@
   --brass:      #A8763C;   /* graphics, rules, icons */
   --sage-ink:   #445C4B;   /* eyebrows, numerals, quiet marks */
   --sage-lite:  #9CB3A0;   /* the same role on the night ground */
-  --brass-lite: #C9A06A;
   --night:      #151B18;
-  --night-2:    #1E2622;
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -51,13 +49,12 @@ body{
   font-family:var(--sans); font-size:18px; line-height:1.72;
   font-weight:400; letter-spacing:-.003em;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
 }
+body.gated{ overflow:hidden; height:100svh; }
 @media (max-width:640px){ body{ font-size:17px; } }
 img,svg,canvas{ display:block; max-width:100%; }
 a{ color:inherit; }
 
-/* ---------- typography primitives ---------- */
 .eyebrow{
   font-family:var(--sans); font-size:11.5px; font-weight:500;
   letter-spacing:.19em; text-transform:uppercase; color:var(--sage-ink);
@@ -66,27 +63,71 @@ a{ color:inherit; }
 .eyebrow.on-night{ color:var(--sage-lite); }
 
 h1,h2,h3{ font-family:var(--serif); font-weight:400; margin:0; letter-spacing:-.018em;
-  font-variation-settings:"SOFT" 30,"WONK" 0; }
-h1{ font-size:clamp(2.35rem,6.6vw,5rem); line-height:1.02; letter-spacing:-.03em; }
+  font-variation-settings:"SOFT" 30,"WONK" 0; text-wrap:balance; }
+h1{ font-size:clamp(2.35rem,6.6vw,5rem); line-height:1.02; letter-spacing:-.03em; text-wrap:normal; }
 h2{ font-size:clamp(2rem,4.5vw,3.5rem); line-height:1.08; }
 h3{ font-size:clamp(1.28rem,1.9vw,1.62rem); line-height:1.22; }
 em, .it{ font-style:italic; font-variation-settings:"SOFT" 40; }
 
 .lede{ font-size:clamp(1.06rem,1.45vw,1.28rem); line-height:1.66; color:var(--ink-2); }
 .muted{ color:var(--ink-mute); }
-
 .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); }
-
 section{ position:relative; }
 .band{ padding-block:clamp(84px,11vw,168px); }
 
-/* ---------- grain + vignette utilities ---------- */
 .grain{
   position:absolute; inset:0; pointer-events:none; z-index:6; opacity:.05;
   mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.grain.on-night{ mix-blend-mode:screen; opacity:.055; }
+.grain.on-night{ mix-blend-mode:screen; opacity:.05; }
+
+/* ============================================================
+   THE GATE — choose an audience before the site opens
+   ============================================================ */
+.gate{
+  position:fixed; inset:0; z-index:200; display:grid; place-items:center;
+  padding:clamp(24px,6vw,64px); overflow:hidden; isolation:isolate;
+  background:linear-gradient(172deg,#FBF8F1 0%,var(--paper) 44%,#EFE9DC 100%);
+  transition:opacity .8s var(--ease-soft), visibility .8s;
+}
+.gate.done{ opacity:0; visibility:hidden; pointer-events:none; }
+.gate .bloom{ position:absolute; z-index:0; border-radius:50%; filter:blur(70px); pointer-events:none; }
+.gate .bloom.g1{ width:70vw; height:70vw; left:-16vw; top:-22vw;
+  background:radial-gradient(circle at 50% 50%, rgba(224,183,120,.5), rgba(224,183,120,0) 66%);
+  animation:gdrift 22s var(--ease-soft) infinite alternate; }
+.gate .bloom.g2{ width:62vw; height:62vw; right:-18vw; bottom:-24vw;
+  background:radial-gradient(circle at 50% 50%, rgba(163,177,152,.34), rgba(163,177,152,0) 68%);
+  animation:gdrift2 28s var(--ease-soft) infinite alternate; }
+@keyframes gdrift{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(9vw,7vh,0) scale(1.16);} }
+@keyframes gdrift2{ from{transform:translate3d(0,0,0) scale(1.1);} to{transform:translate3d(-8vw,-6vh,0) scale(.94);} }
+
+.gate-panel{ outline:none; position:relative; z-index:5; width:100%; max-width:640px; text-align:left;
+  animation:gateIn 1.1s var(--ease) both .12s; }
+@keyframes gateIn{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+.gate-mark{ display:flex; align-items:center; gap:11px; margin-bottom:clamp(30px,5vw,52px); }
+.gate-mark svg{ width:26px; height:16px; overflow:visible; }
+.gate-mark svg path{ stroke:var(--ink); stroke-width:1.6; fill:none; stroke-linecap:round; }
+.gate-mark span{ font-family:var(--serif); font-size:1.32rem; letter-spacing:.28em;
+  text-transform:uppercase; padding-left:.28em; }
+.gate h2{ font-size:clamp(1.85rem,4.4vw,2.9rem); line-height:1.1; margin-bottom:14px; max-width:16ch; }
+.gate .gate-sub{ margin:0 0 clamp(30px,4vw,44px); color:var(--ink-mute); font-size:16.5px; max-width:44ch; }
+.gate-opts{ display:flex; flex-direction:column; gap:12px; }
+.gate-opts button{
+  appearance:none; cursor:pointer; text-align:left; width:100%;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  font-family:var(--serif); font-size:clamp(1.12rem,2.1vw,1.42rem); line-height:1.28;
+  color:var(--ink); background:rgba(255,253,248,.62); border:1px solid rgba(28,36,32,.22);
+  border-radius:6px; padding:clamp(20px,2.6vw,28px) clamp(20px,2.6vw,30px); min-height:64px;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  transition:background .45s var(--ease-soft), color .45s var(--ease-soft),
+             border-color .45s var(--ease-soft), transform .5s var(--ease);
+}
+.gate-opts button:hover{ background:var(--ink); color:#FBF8F1; border-color:var(--ink); transform:translateY(-2px); }
+.gate-opts button:hover .arw{ transform:translateX(4px); }
+.gate-opts button:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+.gate-opts .arw{ flex:0 0 auto; width:20px; height:20px; transition:transform .5s var(--ease); }
+.gate-foot{ margin:clamp(26px,3.4vw,36px) 0 0; font-size:13px; color:var(--ink-faint); }
 
 /* ============================================================
    HEADER
@@ -100,18 +141,14 @@ section{ position:relative; }
 }
 .hdr.stuck{
   background:rgba(245,242,235,.86);
-  -webkit-backdrop-filter:saturate(1.5) blur(14px);
-  backdrop-filter:saturate(1.5) blur(14px);
-  border-bottom-color:var(--rule);
-  padding-block:14px;
+  -webkit-backdrop-filter:saturate(1.5) blur(14px); backdrop-filter:saturate(1.5) blur(14px);
+  border-bottom-color:var(--rule); padding-block:14px;
 }
 .mark{ display:flex; align-items:center; gap:11px; text-decoration:none; }
 .mark svg{ width:26px; height:16px; overflow:visible; }
 .mark svg path{ stroke:var(--ink); stroke-width:1.6; fill:none; stroke-linecap:round; }
-.mark span{
-  font-family:var(--serif); font-size:1.32rem; letter-spacing:.28em;
-  text-transform:uppercase; font-weight:400; padding-left:.28em;
-}
+.mark span{ font-family:var(--serif); font-size:1.32rem; letter-spacing:.28em;
+  text-transform:uppercase; font-weight:400; padding-left:.28em; }
 .hdr-cta{
   display:inline-flex; align-items:center; gap:9px;
   font-size:12px; font-weight:500; letter-spacing:.15em; text-transform:uppercase;
@@ -127,31 +164,30 @@ section{ position:relative; }
 .hdr.on-dark .hdr-cta:hover{ border-bottom-color:#F0EADD; }
 
 /* ============================================================
-   HERO
+   HERO — resolves into the dark band below it
    ============================================================ */
 .hero{
   position:relative; min-height:100svh; display:flex; flex-direction:column;
   align-items:stretch; justify-content:flex-start;
-  padding-block:clamp(92px,13vh,152px) clamp(36px,6vh,58px);
+  padding-block:clamp(96px,13vh,152px) clamp(160px,25vh,260px);
   overflow:hidden; isolation:isolate;
   background:linear-gradient(176deg,#FBF8F1 0%,var(--paper) 42%,#EFE9DC 100%);
 }
 #heroCanvas{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
 
-/* drifting ambient light blooms */
 .bloom{ position:absolute; z-index:0; border-radius:50%; filter:blur(60px); pointer-events:none; will-change:transform; }
 .bloom.b1{ width:78vw; height:78vw; left:-14vw; top:-26vw;
-  background:radial-gradient(circle at 50% 50%, rgba(224,183,120,.55), rgba(224,183,120,0) 66%);
-  animation:drift1 46s var(--ease-soft) infinite alternate; }
+  background:radial-gradient(circle at 50% 50%, rgba(224,183,120,.58), rgba(224,183,120,0) 66%);
+  animation:drift1 23s var(--ease-soft) infinite alternate; }
 .bloom.b2{ width:64vw; height:64vw; right:-16vw; top:8vh;
-  background:radial-gradient(circle at 50% 50%, rgba(206,166,150,.36), rgba(206,166,150,0) 66%);
-  animation:drift2 62s var(--ease-soft) infinite alternate; }
+  background:radial-gradient(circle at 50% 50%, rgba(206,166,150,.4), rgba(206,166,150,0) 66%);
+  animation:drift2 31s var(--ease-soft) infinite alternate; }
 .bloom.b3{ width:88vw; height:60vw; left:6vw; bottom:-30vw;
-  background:radial-gradient(circle at 50% 50%, rgba(163,177,152,.34), rgba(163,177,152,0) 68%);
-  animation:drift3 54s var(--ease-soft) infinite alternate; }
-@keyframes drift1{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(10vw,7vh,0) scale(1.14);} }
-@keyframes drift2{ from{transform:translate3d(0,0,0) scale(1.08);} to{transform:translate3d(-9vw,10vh,0) scale(.94);} }
-@keyframes drift3{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(7vw,-8vh,0) scale(1.12);} }
+  background:radial-gradient(circle at 50% 50%, rgba(163,177,152,.36), rgba(163,177,152,0) 68%);
+  animation:drift3 27s var(--ease-soft) infinite alternate; }
+@keyframes drift1{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(16vw,11vh,0) scale(1.2);} }
+@keyframes drift2{ from{transform:translate3d(0,0,0) scale(1.1);} to{transform:translate3d(-14vw,15vh,0) scale(.9);} }
+@keyframes drift3{ from{transform:translate3d(0,0,0) scale(1);} to{transform:translate3d(12vw,-12vh,0) scale(1.16);} }
 
 .hero-scrim{ position:absolute; inset:0; z-index:3; pointer-events:none;
   background:linear-gradient(97deg,
@@ -159,58 +195,31 @@ section{ position:relative; }
     rgba(250,247,240,.28) 55%, rgba(250,247,240,0) 74%); }
 @media (max-width:820px){
   .hero-scrim{ background:linear-gradient(184deg,
-    rgba(250,247,240,.22) 0%, rgba(250,247,240,.50) 32%, rgba(250,247,240,.76) 100%); }
+    rgba(250,247,240,.22) 0%, rgba(250,247,240,.50) 32%, rgba(250,247,240,.72) 66%, rgba(250,247,240,0) 100%); }
 }
 .hero-vig{ position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:radial-gradient(120% 95% at 50% 44%, rgba(0,0,0,0) 52%, rgba(38,30,18,.11) 100%); }
+  background:radial-gradient(120% 95% at 50% 40%, rgba(0,0,0,0) 52%, rgba(38,30,18,.1) 100%); }
+
+/* the light dissolves into night — the page hands off to the dark band */
+.hero::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; z-index:4; pointer-events:none;
+  height:clamp(160px,25vh,260px);
+  background:linear-gradient(to bottom, rgba(21,27,24,0) 0%, rgba(58,45,30,.13) 40%,
+    rgba(40,35,27,.46) 68%, rgba(24,29,25,.88) 88%, var(--night) 100%);
+}
 
 .hero-inner{ position:relative; z-index:5; width:100%; margin-top:auto; }
 .hero-grid{ max-width:min(100%,1060px); }
-
-/* ---------- audience toggle ---------- */
-.toggle-block{ margin-bottom:clamp(22px,2.6vw,34px); }
-.toggle-lbl{
-  display:block; font-size:11px; font-weight:500; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--ink-mute); margin-bottom:13px;
-}
-.toggle{
-  display:inline-flex; flex-wrap:wrap; gap:5px; padding:5px;
-  border:1px solid rgba(28,36,32,.2); border-radius:999px;
-  background:rgba(255,253,248,.62);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  box-shadow:0 1px 2px rgba(40,30,15,.04), 0 12px 34px -20px rgba(40,30,15,.3);
-}
-.toggle button{
-  appearance:none; border:0; cursor:pointer; background:transparent;
-  font-family:var(--sans); font-size:14.5px; font-weight:500; color:var(--ink-mute);
-  padding:13px 22px; min-height:48px; border-radius:999px; letter-spacing:-.005em;
-  transition:color .45s var(--ease-soft), background .45s var(--ease-soft), box-shadow .45s var(--ease-soft);
-  white-space:nowrap;
-}
-.toggle button:hover{ color:var(--ink); }
-.toggle button[aria-pressed="true"]{
-  background:var(--ink); color:#FBF8F1;
-  box-shadow:0 2px 5px rgba(20,26,22,.22), inset 0 1px 0 rgba(255,255,255,.08);
-}
-.toggle button:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
-@media (max-width:560px){
-  .toggle{ display:flex; width:100%; border-radius:20px; }
-  .toggle button{ flex:1 1 100%; border-radius:15px; text-align:left; white-space:normal; }
-}
-
-/* ---------- hero copy ---------- */
 .hero h1{ max-width:19ch; }
 .hero h1 em{ color:var(--brass); }
-.hero .lede{ margin:clamp(20px,2.4vw,28px) 0 0; max-width:53ch; }
+.hero .lede{ margin:clamp(20px,2.4vw,30px) 0 0; max-width:53ch; }
 
-/* copy swap animation */
 .swap{ display:block; }
 .swap.out{ opacity:0; transform:translateY(9px); filter:blur(2px); }
 .swap{ transition:opacity .42s var(--ease-soft), transform .52s var(--ease), filter .42s var(--ease-soft); }
 
-/* ---------- CTAs ---------- */
 .cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:clamp(14px,2vw,26px);
-  margin-top:clamp(26px,3vw,38px); }
+  margin-top:clamp(28px,3.4vw,42px); }
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:11px;
   min-height:56px; padding:17px 32px; border-radius:999px; border:1px solid transparent;
@@ -226,29 +235,12 @@ section{ position:relative; }
 .btn-ghost:hover{ border-color:var(--ink); background:rgba(255,255,255,.4); transform:translateY(-2px); }
 .btn:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
 .btn svg{ width:17px; height:17px; flex:0 0 auto; }
+@media (max-width:640px){ .cta-row{ gap:12px; } .cta-row .btn{ width:100%; } }
 
-/* ---------- trust chips ---------- */
-.chips{ display:flex; flex-wrap:wrap; gap:clamp(14px,2.4vw,30px);
-  margin-top:clamp(30px,3.4vw,46px); padding-top:clamp(18px,2.2vw,26px);
-  border-top:1px solid var(--rule); max-width:1020px; }
-@media (min-width:1024px){
-  .chips{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
-}
-.chip{ display:flex; align-items:flex-start; gap:9px; font-size:13px; line-height:1.45;
-  }
-@media (max-width:640px){
-  .chip{ font-size:12.5px; }
-  .chips{ gap:12px; }
-  .cta-row{ gap:12px; }
-  .cta-row .btn{ width:100%; }
-  color:var(--ink-mute); letter-spacing:.005em; }
-.chip svg{ width:13px; height:13px; margin-top:4px; flex:0 0 auto; color:var(--sage-ink); }
-
-/* ---------- scroll cue ---------- */
 .cue{ position:absolute; z-index:5; right:var(--gutter); bottom:24px;
   display:flex; flex-direction:column; align-items:center; gap:10px;
-  font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-faint); }
-.cue i{ display:block; width:1px; height:42px; background:linear-gradient(var(--ink-faint),transparent);
+  font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(240,234,221,.5); }
+.cue i{ display:block; width:1px; height:42px; background:linear-gradient(rgba(240,234,221,.5),transparent);
   animation:cueMove 2.9s var(--ease-soft) infinite; transform-origin:top; }
 @keyframes cueMove{ 0%,100%{ transform:scaleY(.35); opacity:.4;} 50%{ transform:scaleY(1); opacity:1;} }
 @media (max-width:900px){ .cue{ display:none; } }
@@ -264,100 +256,116 @@ section{ position:relative; }
 .rv[data-d="3"].in{ transition-delay:.30s; }
 .rv[data-d="4"].in{ transition-delay:.42s; }
 .rv[data-d="5"].in{ transition-delay:.54s; }
-.rv[data-d="6"].in{ transition-delay:.66s; }
 
 /* ============================================================
-   THESIS — the night band
+   WHY — a pinned stage: the small things, then the answer
    ============================================================ */
-.thesis{
-  background:var(--night); color:var(--paper); overflow:hidden; isolation:isolate;
-  padding-block:clamp(104px,15vw,210px);
-}
-.thesis::before{ /* hearth glow */
-  content:""; position:absolute; z-index:0; left:50%; top:50%;
-  width:120vw; height:120vw; transform:translate(-50%,-50%);
-  background:radial-gradient(circle at 50% 50%, rgba(168,118,60,.20), rgba(168,118,60,0) 55%);
-  pointer-events:none;
-}
-.thesis .wrap{ position:relative; z-index:5; }
-.thesis .stanza{
+.thesis{ background:var(--night); color:#F0EADD; overflow:clip; isolation:isolate; }
+.why-art{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+.why-art-in{ position:sticky; top:0; height:100svh; }
+#whyCanvas{ width:100%; height:100%; }
+.thesis .grain{ z-index:8; }
+
+.why-track{ position:relative; z-index:4; }
+.why-stage{ padding-block:clamp(96px,14vw,180px); }
+.why-inner{ display:grid; }
+.why-inner > *{ grid-area:1 / 1; }
+
+.why-stanzas{ max-width:min(100%,880px); }
+.stanza{
   font-family:var(--serif); font-weight:300; letter-spacing:-.02em;
-  font-size:clamp(1.85rem,4.1vw,3.15rem); line-height:1.18; margin:0;
-  color:#F0EADD;
+  font-size:clamp(1.62rem,3.6vw,2.85rem); line-height:1.2; margin:0; color:#F0EADD;
 }
-.thesis .stanza + .stanza{ margin-top:clamp(28px,3.4vw,50px); }
-.thesis-body{ max-width:min(100%,880px); }
-.thesis .stanza .dim{ color:rgba(240,234,221,.52); }
-.turn{
-  margin-top:clamp(56px,7vw,104px); padding-top:clamp(32px,3.6vw,44px);
-  border-top:1px solid rgba(240,234,221,.16); max-width:min(100%,640px);
+.stanza + .stanza{ margin-top:clamp(26px,3.2vw,44px); }
+.stanza em{ color:#F6E4C4; }
+
+.why-turn{ max-width:min(100%,900px); }
+.why-turn .turn-copy{
+  margin:0; font-family:var(--serif); font-weight:400; letter-spacing:-.024em;
+  font-size:clamp(1.95rem,4.6vw,3.6rem); line-height:1.1; color:#F8F3E7;
+  max-width:20ch;
 }
-.turn p{ margin:0; font-size:clamp(1.06rem,1.5vw,1.3rem); line-height:1.62;
-  color:rgba(240,234,221,.78); }
-.turn strong{ font-weight:400; color:#F6F1E6; font-family:var(--serif);
-  font-size:1.1em; font-style:italic; }
+.signature{
+  margin:clamp(30px,4vw,48px) 0 0; display:flex; flex-wrap:wrap; align-items:center;
+  gap:12px clamp(14px,2vw,22px);
+  font-family:var(--sans); font-size:11.5px; font-weight:500;
+  letter-spacing:.19em; text-transform:uppercase; color:var(--sage-lite);
+}
+.signature i{ display:block; width:16px; height:1px; background:rgba(156,179,160,.5); }
+
+/* pinned mode, switched on by script only where it can work well */
+.js-stage .why-track{ height:300vh; }
+.js-stage .why-stage{
+  position:sticky; top:0; height:100svh; display:flex; align-items:center;
+  padding-block:0;
+}
+.js-stage .stanza{ opacity:.26; will-change:opacity; }
+.js-stage .why-stanzas{ will-change:opacity, transform; }
+.js-stage .why-turn{ opacity:0; transform:translateY(24px) scale(.97);
+  transition:opacity .7s var(--ease-soft), transform .9s var(--ease); pointer-events:none; }
+.js-stage .why-turn.on{ opacity:1; transform:none; pointer-events:auto; }
+@media (max-width:640px){ .js-stage .why-track{ height:260vh; } }
+
+/* stacked fallback spacing */
+.thesis:not(.js-stage) .why-turn{ margin-top:clamp(54px,7vw,96px);
+  padding-top:clamp(32px,3.6vw,44px); border-top:1px solid rgba(240,234,221,.16); }
 
 /* ============================================================
-   MOVEMENTS
+   HOW — vertical timeline, each step lit as it arrives
    ============================================================ */
 .mv-head{ display:grid; gap:clamp(20px,3vw,60px); grid-template-columns:1fr;
-  max-width:960px; margin-bottom:clamp(52px,7vw,96px); }
+  max-width:1020px; margin-bottom:clamp(52px,7vw,96px); }
 @media (min-width:900px){
-  .mv-head{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:end; }
+  .mv-head{ grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:end; }
 }
-.mv-head .lede{ max-width:44ch; }
+.mv-head .lede{ max-width:52ch; }
 
-.thread{ width:100%; height:2px; margin-bottom:clamp(34px,4vw,56px); overflow:visible; }
-.thread path{ fill:none; stroke:var(--brass); stroke-width:1.1; opacity:.55;
-  stroke-dasharray:1400; stroke-dashoffset:1400;
-  transition:stroke-dashoffset 2.6s var(--ease-soft); }
-.thread.in path{ stroke-dashoffset:0; }
-
-.mvs{ display:grid; gap:clamp(40px,4vw,0px); grid-template-columns:1fr; }
-@media (min-width:860px){ .mvs{ grid-template-columns:repeat(4,1fr); gap:0; } }
-.mv{ position:relative; padding:0 0 0 0; }
-@media (min-width:860px){
-  .mv{ padding:0 clamp(20px,2.4vw,34px); border-left:1px solid var(--rule); }
-  .mv:first-child{ padding-left:0; border-left:0; }
-  .mv:last-child{ padding-right:0; }
+.steps{ --rail:32px; --pad:88px;
+  list-style:none; margin:0; padding:0 0 0 var(--pad); position:relative; }
+@media (max-width:760px){ .steps{ --rail:22px; --pad:60px; } }
+.steps::before, .steps::after{
+  content:""; position:absolute; left:var(--rail); width:1px; top:14px; bottom:14px;
 }
-.mv .num{ font-family:var(--serif); font-size:13px; letter-spacing:.22em;
-  color:var(--sage-ink); display:block; margin-bottom:16px; font-variant-numeric:normal; }
-.mv h3{ margin-bottom:14px; }
-.mv p{ margin:0; font-size:16px; line-height:1.68; color:var(--ink-mute); }
-@media (max-width:859px){
-  .mv{ padding-top:34px; border-top:1px solid var(--rule); }
-  .mv:first-child{ padding-top:0; border-top:0; }
+.steps::before{ background:var(--rule); }
+.steps::after{ bottom:auto; height:var(--prog,0px); background:var(--brass); opacity:.75;
+  transition:height .55s var(--ease-soft); }
+
+.step{ position:relative; padding-block:0 clamp(44px,6vw,86px); }
+.step:last-child{ padding-bottom:0; }
+.node{
+  position:absolute; left:calc(var(--rail) - var(--pad) - 22px);
+  top:-6px; width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; background:var(--paper);
+  border:1px solid var(--rule); z-index:2;
+  transition:border-color .55s var(--ease-soft), box-shadow .55s var(--ease-soft), background .55s var(--ease-soft);
+}
+.node i{ font-family:var(--serif); font-style:normal; font-size:12.5px; letter-spacing:.12em;
+  color:var(--ink-faint); transition:color .55s var(--ease-soft); }
+.step-body{ opacity:.34; transition:opacity .6s var(--ease-soft), transform .7s var(--ease);
+  transform:translateY(6px); }
+.step h3{ margin-bottom:13px; }
+.step p{ margin:0; font-size:16.5px; line-height:1.68; color:var(--ink-mute); max-width:62ch; }
+/* wide screens read the step as a row: title left, substance right */
+@media (min-width:1040px){
+  .step-body{ display:grid; grid-template-columns:minmax(180px,240px) minmax(0,1fr);
+    gap:clamp(28px,4vw,64px); align-items:start; }
+  .step h3{ margin-bottom:0; padding-top:6px; }
 }
 
-/* ============================================================
-   PRINCIPLES
-   ============================================================ */
-.principles{ background:var(--paper-2); }
-.pr-grid{ display:grid; gap:clamp(38px,4.4vw,66px); grid-template-columns:1fr; }
-@media (min-width:760px){ .pr-grid{ grid-template-columns:repeat(2,1fr); } }
-.pr{ display:grid; grid-template-columns:auto 1fr; gap:clamp(16px,2vw,24px); align-items:start; }
-.pr .glyph{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(68,92,75,.34);
-  display:grid; place-items:center; margin-top:5px; flex:0 0 auto; }
-.pr .glyph svg{ width:15px; height:15px; color:var(--sage-ink); }
-.pr h3{ font-size:clamp(1.16rem,1.65vw,1.42rem); line-height:1.28; margin-bottom:9px; }
-.pr p{ margin:0; font-size:16px; line-height:1.66; color:var(--ink-mute); }
-.pr-lead{ max-width:min(100%,440px); margin-bottom:clamp(50px,6vw,84px); }
+.step.on .step-body{ opacity:1; transform:none; }
+.step.on .node{ border-color:var(--brass); background:#FBF9F4;
+  box-shadow:0 0 0 5px rgba(168,118,60,.09); }
+.step.on .node i{ color:var(--brass); }
 
 /* ============================================================
    CONTACT
    ============================================================ */
 .contact{ background:var(--paper); }
-.ct-grid{ display:grid; gap:clamp(46px,6vw,96px); grid-template-columns:1fr; align-items:start; }
-@media (min-width:940px){ .ct-grid{ grid-template-columns:minmax(0,.85fr) minmax(0,1fr); } }
-
+.ct-grid{ display:grid; gap:clamp(40px,5vw,88px); grid-template-columns:1fr; align-items:start; }
+@media (min-width:940px){ .ct-grid{ grid-template-columns:minmax(0,.8fr) minmax(0,1fr); } }
 @media (min-width:940px){ .ct-aside{ position:sticky; top:112px; } }
-.ct-aside h2{ margin-bottom:clamp(20px,2.4vw,28px); }
-.ct-aside .lede{ max-width:min(100%,440px); }
-.ct-alt{ margin-top:clamp(36px,4.4vw,52px); padding-top:clamp(26px,3vw,34px);
-  border-top:1px solid var(--rule); }
-.ct-alt .k{ font-size:11px; letter-spacing:.19em; text-transform:uppercase;
-  color:var(--ink-faint); display:block; margin-bottom:14px; }
+.ct-aside h2{ margin-bottom:clamp(22px,2.6vw,30px); max-width:16ch; }
+.ct-alt{ margin-top:clamp(4px,1vw,10px); }
 .wa-inline{ display:inline-flex; align-items:center; gap:11px; text-decoration:none;
   font-size:16.5px; color:var(--ink); border-bottom:1px solid var(--rule);
   padding:10px 0 11px; min-height:48px; transition:border-color .4s var(--ease-soft); }
@@ -365,7 +373,6 @@ section{ position:relative; }
 .wa-inline svg{ width:19px; height:19px; color:var(--sage-ink); }
 .ct-note{ margin:clamp(26px,3vw,34px) 0 0; font-size:13.5px; line-height:1.6; color:var(--ink-faint); max-width:36ch; }
 
-/* ---------- form ---------- */
 .form-card{
   background:#FBF9F4; border:1px solid var(--rule); border-radius:4px;
   padding:clamp(26px,3.6vw,52px);
@@ -375,14 +382,8 @@ section{ position:relative; }
 .fset:last-of-type{ margin-bottom:clamp(24px,2.8vw,32px); }
 .flegend{ font-size:11px; letter-spacing:.19em; text-transform:uppercase;
   color:var(--ink-faint); margin-bottom:16px; padding:0; }
-.opt{ font-size:11px; letter-spacing:.06em; text-transform:none; color:var(--ink-faint);
-  font-weight:400; }
 
 .chipset{ display:flex; flex-wrap:wrap; gap:8px; position:relative; }
-.chipset input[type="radio"]{
-  position:absolute; left:0; top:0; width:1px; height:1px; min-height:0;
-  padding:0; margin:-1px; border:0; opacity:0; overflow:hidden; clip:rect(0 0 0 0);
-}
 .chipset label{
   display:inline-flex; align-items:center; min-height:48px; padding:12px 19px;
   border:1px solid rgba(28,36,32,.2); border-radius:999px; cursor:pointer;
@@ -395,8 +396,12 @@ section{ position:relative; }
 
 .field{ margin-bottom:22px; }
 .field:last-child{ margin-bottom:0; }
-.frow{ display:grid; gap:22px; grid-template-columns:1fr; }
+.frow{ display:grid; gap:22px; grid-template-columns:1fr; align-items:stretch; }
 @media (min-width:620px){ .frow.two{ grid-template-columns:1fr 1fr; } }
+/* inputs line up across the two columns even when only one label carries a hint */
+.frow .field{ display:flex; flex-direction:column; margin-bottom:0; }
+.frow .field > label{ flex:0 0 auto; }
+.frow .field input, .frow .field select{ margin-top:auto; }
 .field label{ display:block; font-size:13.5px; font-weight:500; color:var(--ink-2);
   margin-bottom:8px; letter-spacing:.005em; }
 .field .hint{ display:block; font-weight:400; font-size:12.5px; color:var(--ink-faint); margin-top:3px; }
@@ -406,6 +411,10 @@ section{ position:relative; }
   padding:15px 16px; min-height:54px; line-height:1.5;
   transition:border-color .3s var(--ease-soft), box-shadow .3s var(--ease-soft);
   appearance:none;
+}
+.chipset input[type="radio"]{
+  position:absolute; left:0; top:0; width:1px; height:1px; min-height:0;
+  padding:0; margin:-1px; border:0; opacity:0; overflow:hidden; clip:rect(0 0 0 0);
 }
 .field textarea{ min-height:132px; resize:vertical; }
 .field select{
@@ -419,11 +428,9 @@ section{ position:relative; }
 
 .submit-row{ display:flex; flex-wrap:wrap; align-items:center; gap:18px 24px;
   padding-top:clamp(20px,2.4vw,26px); border-top:1px solid var(--rule); }
-.submit-note{ font-size:13px; line-height:1.55; color:var(--ink-faint); max-width:30ch; }
 .form-err{ margin:16px 0 0; font-size:14px; color:#8C3A28; display:none; }
 .form-err.show{ display:block; }
 
-/* success state */
 .thanks{ display:none; text-align:left; padding:clamp(14px,2vw,26px) 0; }
 .thanks.show{ display:block; animation:fadeUp .9s var(--ease) both; }
 .thanks .tick{ width:44px; height:44px; border-radius:50%; border:1px solid rgba(68,92,75,.4);
@@ -434,7 +441,7 @@ section{ position:relative; }
 @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
 
 /* ============================================================
-   FOOTER
+   FOOTER + FLOATING WHATSAPP
    ============================================================ */
 .ftr{ background:var(--night); color:rgba(240,234,221,.72); padding-block:clamp(52px,6vw,80px); }
 .ftr .mark svg path{ stroke:#F0EADD; }
@@ -449,11 +456,14 @@ section{ position:relative; }
 .ftr-links a:hover{ color:#F6F1E6; border-bottom-color:rgba(240,234,221,.7); }
 .ftr-fine{ width:100%; margin-top:clamp(34px,4vw,52px); padding-top:22px;
   border-top:1px solid rgba(240,234,221,.13); font-size:12px; color:rgba(240,234,221,.62);
-  display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between; }
+  display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between; align-items:center; }
+.viewing{ display:inline-flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.viewing button{ appearance:none; background:transparent; border:0; cursor:pointer; padding:6px 0;
+  font-family:inherit; font-size:12px; color:rgba(240,234,221,.85);
+  border-bottom:1px solid rgba(240,234,221,.3); transition:color .35s, border-color .35s; }
+.viewing button:hover{ color:#F6F1E6; border-bottom-color:#F6F1E6; }
+.viewing button:focus-visible{ outline:2px solid var(--sage-lite); outline-offset:3px; }
 
-/* ============================================================
-   FLOATING WHATSAPP
-   ============================================================ */
 .wa-float{
   position:fixed; z-index:70; right:clamp(16px,2.4vw,32px); bottom:clamp(16px,2.4vw,32px);
   display:inline-flex; align-items:center; gap:0; overflow:hidden;
@@ -469,11 +479,8 @@ section{ position:relative; }
 .wa-float.on-dark:hover{ background:#3F5546; }
 .wa-float .ic{ width:58px; height:58px; display:grid; place-items:center; flex:0 0 auto; }
 .wa-float .ic svg{ width:25px; height:25px; }
-.wa-float .lb{
-  max-width:0; opacity:0; white-space:nowrap; font-size:14.5px; font-weight:500;
-  transition:max-width .6s var(--ease), opacity .4s var(--ease-soft), padding .6s var(--ease);
-  padding-right:0;
-}
+.wa-float .lb{ max-width:0; opacity:0; white-space:nowrap; font-size:14.5px; font-weight:500;
+  transition:max-width .6s var(--ease), opacity .4s var(--ease-soft), padding .6s var(--ease); padding-right:0; }
 .wa-float:hover .lb, .wa-float:focus-visible .lb{ max-width:200px; opacity:1; padding-right:26px; }
 .wa-float:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
 
@@ -482,7 +489,7 @@ section{ position:relative; }
    ============================================================ */
 .sr{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
   clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-.skip{ position:absolute; left:0; top:0; transform:translateY(-200%); z-index:200; background:var(--ink); color:#FBF8F1;
+.skip{ position:absolute; left:0; top:0; transform:translateY(-200%); z-index:210; background:var(--ink); color:#FBF8F1;
   padding:14px 22px; border-radius:0 0 4px 0; font-size:14px; text-decoration:none; }
 .skip:focus{ transform:none; }
 
@@ -491,13 +498,39 @@ section{ position:relative; }
   *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important;
     transition-duration:.001ms !important; }
   .rv{ opacity:1 !important; transform:none !important; }
-  .thread path{ stroke-dashoffset:0 !important; }
+  .step-body{ opacity:1 !important; transform:none !important; }
   .cue{ display:none; }
 }
 </style>
 </head>
-<body>
+<body class="gated">
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========================= THE GATE ========================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="bloom g1"></div>
+  <div class="bloom g2"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="gate-panel" tabindex="-1">
+    <div class="gate-mark">
+      <svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1 15 Q13 -1 25 15"/></svg>
+      <span>Alma</span>
+    </div>
+    <h2 id="gateTitle">Welcome. Which sounds more like you?</h2>
+    <p class="gate-sub">Everything you read next is written for one of you or the other. Choose whichever is closer &mdash; you can change it at any time.</p>
+    <div class="gate-opts">
+      <button type="button" data-mode="self">
+        <span>I want to improve my home for myself</span>
+        <svg class="arw" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h13M11.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" data-mode="loved">
+        <span>I want to help someone feel more at home</span>
+        <svg class="arw" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h13M11.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="gate-foot">Alma &middot; Singapore</p>
+  </div>
+</div>
 
 <!-- ========================= HEADER ========================= -->
 <header class="hdr" id="hdr">
@@ -523,18 +556,8 @@ section{ position:relative; }
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-grid">
-
-        <div class="toggle-block rv in">
-          <span class="toggle-lbl" id="tglLabel">I&rsquo;m here because &mdash;</span>
-          <div class="toggle" role="group" aria-labelledby="tglLabel">
-            <button type="button" id="tgl-self" data-mode="self" aria-pressed="true">I want to stay in my home</button>
-            <button type="button" id="tgl-loved" data-mode="loved" aria-pressed="false">I&rsquo;m helping someone stay in theirs</button>
-          </div>
-        </div>
-
         <h1><span class="swap" data-key="heroH1"></span></h1>
         <p class="lede"><span class="swap" data-key="heroSub"></span></p>
-
         <div class="cta-row">
           <a class="btn btn-primary" href="#begin"><span class="swap" data-key="ctaPrimary"></span></a>
           <a class="btn btn-ghost" id="waHero" href="#" target="_blank" rel="noopener">
@@ -542,13 +565,6 @@ section{ position:relative; }
             <span class="swap" data-key="ctaWa"></span>
           </a>
         </div>
-
-        <div class="chips">
-          <div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5l5.5 2.4v4c0 3.2-2.3 5.6-5.5 6.6C4.8 13.5 2.5 11.1 2.5 7.9v-4L8 1.5z" stroke-linejoin="round"/><path d="M5.8 8.1l1.5 1.5 3-3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every assessment led by a registered Occupational Therapist</span></div>
-          <div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M4.6 11.4L11.4 4.6" stroke-linecap="round"/></svg><span>No commission from any contractor or supplier</span></div>
-          <div class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 7.2L8 2.5l5.5 4.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 8.4v5.1h8V8.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>By appointment, in private homes across Singapore</span></div>
-        </div>
-
       </div>
     </div>
   </div>
@@ -556,99 +572,74 @@ section{ position:relative; }
   <div class="cue" aria-hidden="true"><i></i><span>Read on</span></div>
 </section>
 
-<!-- ========================= THESIS ========================= -->
+<!-- ========================= WHY ========================= -->
 <section class="thesis" id="why">
+  <div class="why-art" aria-hidden="true"><div class="why-art-in"><canvas id="whyCanvas"></canvas></div></div>
   <div class="grain on-night" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="eyebrow on-night rv" data-d="1">What actually happens</p>
-    <div class="thesis-body">
-      <p class="stanza rv" data-d="2"><span class="swap" data-key="th1"></span></p>
-      <p class="stanza rv" data-d="3"><span class="swap" data-key="th2"></span></p>
-      <p class="stanza rv" data-d="4"><span class="swap" data-key="th3"></span></p>
-    </div>
-    <div class="turn rv" data-d="5">
-      <p><span class="swap" data-key="thTurn"></span></p>
+  <div class="why-track" id="whyTrack">
+    <div class="why-stage">
+      <div class="wrap">
+        <div class="why-inner">
+          <div class="why-stanzas" id="whyStanzas">
+            <p class="stanza"><span class="swap" data-key="th1"></span></p>
+            <p class="stanza"><span class="swap" data-key="th2"></span></p>
+            <p class="stanza"><span class="swap" data-key="th3"></span></p>
+          </div>
+          <div class="why-turn" id="whyTurn">
+            <p class="turn-copy"><span class="swap" data-key="thTurn"></span></p>
+            <p class="signature">
+              <span>Deep expertise</span><i aria-hidden="true"></i>
+              <span>Genuine empathy</span><i aria-hidden="true"></i>
+              <span>Supreme taste</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ========================= MOVEMENTS ========================= -->
+<!-- ========================= HOW ========================= -->
 <section class="band" id="how">
   <div class="wrap">
     <div class="mv-head">
       <div class="rv" data-d="1">
-        <p class="eyebrow">The engagement</p>
-        <h2>Four movements.</h2>
+        <p class="eyebrow">How we work</p>
+        <h2>Four steps</h2>
       </div>
       <p class="lede rv" data-d="2"><span class="swap" data-key="howSub"></span></p>
     </div>
 
-    <svg class="thread" id="thread" viewBox="0 0 1400 2" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 1 H1400"/>
-    </svg>
-
-    <div class="mvs">
-      <div class="mv rv" data-d="1">
-        <span class="num">I</span>
-        <h3><span class="swap" data-key="m1h"></span></h3>
-        <p><span class="swap" data-key="m1p"></span></p>
-      </div>
-      <div class="mv rv" data-d="2">
-        <span class="num">II</span>
-        <h3><span class="swap" data-key="m2h"></span></h3>
-        <p><span class="swap" data-key="m2p"></span></p>
-      </div>
-      <div class="mv rv" data-d="3">
-        <span class="num">III</span>
-        <h3><span class="swap" data-key="m3h"></span></h3>
-        <p><span class="swap" data-key="m3p"></span></p>
-      </div>
-      <div class="mv rv" data-d="4">
-        <span class="num">IV</span>
-        <h3><span class="swap" data-key="m4h"></span></h3>
-        <p><span class="swap" data-key="m4p"></span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========================= PRINCIPLES ========================= -->
-<section class="band principles" id="stand">
-  <div class="wrap">
-    <div class="pr-lead rv" data-d="1">
-      <p class="eyebrow">Where we stand</p>
-      <h2>Four things we will not move on.</h2>
-    </div>
-    <div class="pr-grid">
-      <div class="pr rv" data-d="1">
-        <div class="glyph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.8l5.4 2.3v3.8c0 3.1-2.2 5.4-5.4 6.3-3.2-.9-5.4-3.2-5.4-6.3V4.1L8 1.8z" stroke-linejoin="round"/></svg></div>
-        <div>
-          <h3>Every assessment is led by a registered Occupational Therapist.</h3>
-          <p>Not a designer who has read about it. Clinical reasoning first, drawings second &mdash; because the whole value of this work is knowing which risks are real.</p>
+    <ol class="steps" id="steps">
+      <li class="step">
+        <span class="node" aria-hidden="true"><i>I</i></span>
+        <div class="step-body">
+          <h3><span class="swap" data-key="m1h"></span></h3>
+          <p><span class="swap" data-key="m1p"></span></p>
         </div>
-      </div>
-      <div class="pr rv" data-d="2">
-        <div class="glyph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M4.8 11.2L11.2 4.8" stroke-linecap="round"/></svg></div>
-        <div>
-          <h3>We take no commission from any contractor or supplier.</h3>
-          <p>Our fee comes from you and only from you. That is precisely why our advice can be blunt, and why we can recommend the cheaper fitting when it is the better one.</p>
+      </li>
+      <li class="step">
+        <span class="node" aria-hidden="true"><i>II</i></span>
+        <div class="step-body">
+          <h3><span class="swap" data-key="m2h"></span></h3>
+          <p><span class="swap" data-key="m2p"></span></p>
         </div>
-      </div>
-      <div class="pr rv" data-d="3">
-        <div class="glyph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.6 13.4V6.2L8 2.4l5.4 3.8v7.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6.3 13.4V9.1h3.4v4.3" stroke-linejoin="round"/></svg></div>
-        <div>
-          <h3>Nothing we specify will look like a hospital.</h3>
-          <p>A grab rail can be unlacquered brass. A ramp can be honed stone. A threshold can simply disappear. Dignity is not a nice-to-have here &mdash; it is the design brief.</p>
+      </li>
+      <li class="step">
+        <span class="node" aria-hidden="true"><i>III</i></span>
+        <div class="step-body">
+          <h3><span class="swap" data-key="m3h"></span></h3>
+          <p><span class="swap" data-key="m3p"></span></p>
         </div>
-      </div>
-      <div class="pr rv" data-d="4">
-        <div class="glyph"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2.6v6.1" stroke-linecap="round"/><circle cx="8" cy="12.2" r=".9" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="6.2"/></svg></div>
-        <div>
-          <h3>We will tell you when the answer is to do nothing.</h3>
-          <p><span class="swap" data-key="pr4"></span></p>
+      </li>
+      <li class="step">
+        <span class="node" aria-hidden="true"><i>IV</i></span>
+        <div class="step-body">
+          <h3><span class="swap" data-key="m4h"></span></h3>
+          <p><span class="swap" data-key="m4p"></span></p>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -660,10 +651,7 @@ section{ position:relative; }
       <div class="ct-aside">
         <p class="eyebrow rv" data-d="1">Begin</p>
         <h2 class="rv" data-d="1"><span class="swap" data-key="ctH2"></span></h2>
-        <p class="lede rv" data-d="2"><span class="swap" data-key="ctSub"></span></p>
-
-        <div class="ct-alt rv" data-d="3">
-          <span class="k">Or simply message us</span>
+        <div class="ct-alt rv" data-d="2">
           <a class="wa-inline" id="waContact" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.7 9.7 0 01-4.94-1.35l-.36-.21-3.67.96.98-3.58-.23-.37A9.68 9.68 0 012.35 12.1C2.35 6.77 6.7 2.43 12.06 2.43a9.63 9.63 0 016.85 2.84 9.6 9.6 0 012.83 6.84c0 5.33-4.35 9.68-9.69 9.69zM20.53 3.51A11.6 11.6 0 0012.05.02C5.6.02.36 5.26.36 11.71c0 2.06.54 4.08 1.56 5.86L.24 24l6.6-1.73a11.66 11.66 0 005.2 1.29h.01c6.44 0 11.68-5.24 11.69-11.69a11.6 11.6 0 00-3.21-8.36z"/></svg>
             <span>WhatsApp us directly</span>
@@ -705,7 +693,7 @@ section{ position:relative; }
                   <input type="text" id="fArea" name="Area" autocomplete="address-level2" placeholder="Bukit Timah, Katong&hellip;">
                 </div>
                 <div class="field">
-                  <label for="fType">Type of home</label>
+                  <label for="fType">Type of home <span class="hint">Whichever is closest.</span></label>
                   <select id="fType" name="Home type">
                     <option value="">Please choose</option>
                     <option>Landed</option>
@@ -721,7 +709,7 @@ section{ position:relative; }
               <legend class="flegend">III &mdash; You</legend>
               <div class="frow two">
                 <div class="field">
-                  <label for="fName">Your name</label>
+                  <label for="fName">Your name <span class="hint">So we know who we are writing to.</span></label>
                   <input type="text" id="fName" name="Name" autocomplete="name" required>
                 </div>
                 <div class="field">
@@ -729,7 +717,7 @@ section{ position:relative; }
                   <input type="tel" id="fPhone" name="Mobile" autocomplete="tel" inputmode="tel" placeholder="+65">
                 </div>
               </div>
-              <div class="field">
+              <div class="field" style="margin-top:22px">
                 <label for="fEmail">Email</label>
                 <input type="email" id="fEmail" name="Email" autocomplete="email" required>
               </div>
@@ -742,14 +730,13 @@ section{ position:relative; }
                 </div>
               </div>
               <div class="field">
-                <label for="fMsg">Anything you would like us to know <span class="hint">Optional &mdash; but even one sentence helps us prepare properly.</span></label>
+                <label for="fMsg">Anything you would like us to know <span class="hint">Optional, but we&rsquo;re always eager to learn as much as we can about you.</span></label>
                 <textarea id="fMsg" name="Message" rows="4"></textarea>
               </div>
             </fieldset>
 
             <div class="submit-row">
               <button class="btn btn-primary" type="submit" id="submitBtn">Send this to Alma</button>
-              <p class="submit-note">Read by us, not a system. You will hear back within one working day.</p>
             </div>
             <p class="form-err" id="formErr" role="alert"></p>
           </form>
@@ -785,19 +772,20 @@ section{ position:relative; }
       <nav class="ftr-links" aria-label="Footer">
         <a href="#why">Why it matters</a>
         <a href="#how">How we work</a>
-        <a href="#stand">Where we stand</a>
         <a href="#begin">Enquire</a>
         <a id="waFooter" href="#" target="_blank" rel="noopener">WhatsApp</a>
       </nav>
     </div>
     <div class="ftr-fine">
       <span>&copy; <span id="yr">2026</span> Alma. Singapore.</span>
-      <span>Assessments led by a registered Occupational Therapist.</span>
+      <span class="viewing">
+        <span>Reading as: <span id="viewingAs">&mdash;</span></span>
+        <button type="button" id="switchMode">Change</button>
+      </span>
     </div>
   </div>
 </footer>
 
-<!-- ========================= FLOATING WHATSAPP ========================= -->
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Message Alma on WhatsApp">
   <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.7 9.7 0 01-4.94-1.35l-.36-.21-3.67.96.98-3.58-.23-.37A9.68 9.68 0 012.35 12.1C2.35 6.77 6.7 2.43 12.06 2.43a9.63 9.63 0 016.85 2.84 9.6 9.6 0 012.83 6.84c0 5.33-4.35 9.68-9.69 9.69zM20.53 3.51A11.6 11.6 0 0012.05.02C5.6.02.36 5.26.36 11.71c0 2.06.54 4.08 1.56 5.86L.24 24l6.6-1.73a11.66 11.66 0 005.2 1.29h.01c6.44 0 11.68-5.24 11.69-11.69a11.6 11.6 0 00-3.21-8.36z"/></svg></span>
   <span class="lb">Message us</span>
@@ -805,16 +793,9 @@ section{ position:relative; }
 
 <script>
 /* ============================================================================
-   ALMA — configuration
-   ----------------------------------------------------------------------------
-   EDIT THESE TWO LINES AND NOTHING ELSE.
-
-   1. WHATSAPP  — your number in full international format, digits only.
-                  No plus sign, no spaces. Singapore = 65 + your 8 digits.
-                  Example: 6591234567
-   2. FORMSPREE — the 8-character ID from your Formspree endpoint URL.
-                  You get it at formspree.io. If your endpoint is
-                  https://formspree.io/f/abcdwxyz  then put  abcdwxyz  below.
+   ALMA — configuration.  Edit these two lines and nothing else.
+   WHATSAPP  : full international format, digits only (65 + your 8 digits)
+   FORMSPREE : the 8-character ID from your formspree.io endpoint
    ========================================================================== */
 var ALMA_CONFIG = {
   WHATSAPP:  '6581261788',
@@ -824,77 +805,75 @@ var ALMA_CONFIG = {
 
 (function () {
   'use strict';
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function smoothstep(x) { x = clamp(x); return x * x * (3 - 2 * x); }
 
-  /* ---------------------------------------------------------------- copy -- */
+  /* ------------------------------------------------------------------ copy */
   var COPY = {
     self: {
+      label: 'I want to improve my home for myself',
       heroH1: 'The house should change.<br><em>Not you.</em>',
-      heroSub: 'Your home was designed around the person you were at forty. We redesign it around the life you intend to keep living in it — quietly, beautifully, and without a single thing in it that looks like a hospital.',
+      heroSub: 'Your home was designed for the past version of who you were. We redesign it around the person you are and might become, so you can live your best life.',
       ctaPrimary: 'Arrange a private assessment',
       ctaWa: 'Message us',
 
-      th1: 'It is never one large thing.',
-      th2: 'It is a step two centimetres too high. A switch by the door instead of the bed. A shower lip. A tap that turns the wrong way. <span class="dim">A hallway that was never meant to be walked at three in the morning.</span>',
-      th3: 'Nobody leaves a home they love over any one of these. They leave because of all of them, quietly, over years — until the house has made the decision for them.',
-      thTurn: 'None of this is a medical problem. It is a <strong>design problem</strong> — which means it can be solved properly, and once. That is the whole of what we do.',
+      th1: 'It seems like just small things at first.',
+      th2: 'A step that’s too high, a handle that’s too tight, a light switch that’s not easy to reach.',
+      th3: 'Your house should feel like a home made just for you. A home not just for staying in, but for <em>living</em> in.',
+      thTurn: 'That’s what we do, and we’re very good at it. You deserve only the very best — you deserve our help.',
 
-      howSub: 'From the first hour in your home to the last box carried out, one practice is answerable for all of it. You will not be handed between people.',
+      howSub: 'From the first time we say ‘hello’ to the last box we carry in to your home, you only ever have to talk to us. No middle men, no passing the buck around. We handle everything.',
       m1h: 'The visit',
-      m1p: 'Two unhurried hours in your home, led by a registered Occupational Therapist. We do not survey rooms. We watch how the place is actually lived in — getting out of bed, the walk at night, the step into the shower, the reach to the top shelf, the route to the front gate.',
+      m1p: 'Several attentive hours in your home, led by our Elderly Living experts. We’re there for as long as is necessary — and as long as you’re comfortable — because we want to be sure we understand every detail. Getting out of bed. Stepping into the shower. Reaching the top shelf.',
       m2h: 'The conversation',
-      m2p: 'Everyone who lives there, in the room together. What you want left exactly as it is matters as much as what has to change — and most of what we protect is not structural. It is habit, light, view and pride.',
+      m2p: 'A home is not just the structure, it’s also all the people in it. We seek to understand your lifestyle, habits and desires. If you allow, we also speak to the people you live with — sometimes even your neighbours — and get their perspectives on the best way to do things.',
       m3h: 'The report',
-      m3p: 'Within a week: every finding graded by risk, drawn, specified and costed in three tiers. Written to be read, not decoded. It is yours — to act on with us, or to take to anyone else.',
+      m3p: 'Within two weeks: our findings, concerns and recommendations. We know it can get quite heavy, so we’re more than happy to sit with you and go through it together. Sometimes the solution doesn’t involve any renovation at all, and we’ll be transparent with you on whatever we think is the most effective way forward.',
       m4h: 'The work',
-      m4p: 'Should you proceed, we appoint the trades, specify every fitting, hold the programme and stand between your household and the site — so the only thing you have to do is live there.',
+      m4p: 'If there’s renovation work to be done to the house, we manage the entire project from start to finish. We pay special attention to protecting your lifestyle and your peace while the work goes on, so you never have to worry about a single thing.',
 
-      pr4: 'Sometimes a home is already right. Sometimes the honest answer is that no amount of work will make it right. You will hear that from us first, and early, while it is still cheap to hear.',
-
-      ctH2: 'Tell us about your home.',
-      ctSub: 'There is no script and no obligation. A few lines is enough to begin — we read every enquiry ourselves and reply within one working day.',
-
-      waText: 'Hello Alma — I would like to ask about a home assessment for myself.',
+      ctH2: 'Tell us how we can help. We’ll be right there.',
+      waText: 'Hello Alma — I would like to ask about improving my home.',
       perspective: 'For themselves'
     },
 
+    /* ------------------------------------------------------------------------
+       NOTE: this half is a mechanical mirror of the copy above, pronouns only.
+       It is the next thing to write properly.
+       ---------------------------------------------------------------------- */
     loved: {
+      label: 'I want to help someone feel more at home',
       heroH1: 'They don’t want to leave.<br><em>They shouldn’t have to.</em>',
-      heroSub: 'People rarely leave home because they grew old. They leave because the house stopped keeping up. We find every place it has, and we put it right — before anyone has to have the harder conversation.',
+      heroSub: 'Their home was designed for the past version of who they were. We redesign it around the person they are and might become, so they can live their best life.',
       ctaPrimary: 'Arrange a private assessment',
       ctaWa: 'Message us',
 
-      th1: 'It is never one large thing.',
-      th2: 'You will not notice the day it begins. You will notice the day they stop using the bath. Then the day they stop going downstairs. <span class="dim">Then the day they stop asking anyone over.</span>',
-      th3: 'None of that was a decision they made. It is a series of small surrenders to a building that stopped keeping up — and very nearly all of it is reversible.',
-      thTurn: 'This is not a medical problem. It is a <strong>design problem</strong> — which means it can be solved properly, and once. That is the whole of what we do.',
+      th1: 'It seems like just small things at first.',
+      th2: 'A step that’s too high, a handle that’s too tight, a light switch that’s not easy to reach.',
+      th3: 'Their house should feel like a home made just for them. A home not just for staying in, but for <em>living</em> in.',
+      thTurn: 'That’s what we do, and we’re very good at it. They deserve only the very best — and so do you.',
 
-      howSub: 'From the first hour in their home to the last box carried out, one practice is answerable for all of it. You will not be handed between people, and neither will they.',
+      howSub: 'From the first time we say ‘hello’ to the last box we carry in to their home, you only ever have to talk to us. No middle men, no passing the buck around. We handle everything.',
       m1h: 'The visit',
-      m1p: 'Two unhurried hours in the home, led by a registered Occupational Therapist. We do not survey rooms. We watch how the place is actually lived in — getting out of bed, the walk at night, the step into the shower, the reach to the top shelf, the route to the front gate.',
+      m1p: 'Several attentive hours in their home, led by our Elderly Living experts. We’re there for as long as is necessary — and as long as everyone is comfortable — because we want to be sure we understand every detail. Getting out of bed. Stepping into the shower. Reaching the top shelf.',
       m2h: 'The conversation',
-      m2p: 'Everyone who lives there, in the room together — above all the person whose home it is. Their wishes lead. Nothing is decided about them without them, which is usually the difference between a plan that happens and one that quietly does not.',
+      m2p: 'A home is not just the structure, it’s also all the people in it. We seek to understand their lifestyle, habits and desires. If they allow, we also speak to the people they live with — sometimes even their neighbours — and get their perspectives on the best way to do things.',
       m3h: 'The report',
-      m3p: 'Within a week: every finding graded by risk, drawn, specified and costed in three tiers. Written to be read, not decoded — including by a family spread across three time zones. It is yours, to take anywhere.',
+      m3p: 'Within two weeks: our findings, concerns and recommendations. We know it can get quite heavy, so we’re more than happy to sit with you both and go through it together. Sometimes the solution doesn’t involve any renovation at all, and we’ll be transparent with you on whatever we think is the most effective way forward.',
       m4h: 'The work',
-      m4p: 'Should you proceed, we appoint the trades, specify every fitting, hold the programme and stand between the household and the site — so nobody has to project-manage a renovation around a parent.',
+      m4p: 'If there’s renovation work to be done to the house, we manage the entire project from start to finish. We pay special attention to protecting their lifestyle and their peace while the work goes on, so nobody has to worry about a single thing.',
 
-      pr4: 'Sometimes a home is already right. Sometimes the honest answer is that no amount of work will make it right. You will hear that from us first, and early, while it is still cheap to hear.',
-
-      ctH2: 'Tell us about their home.',
-      ctSub: 'There is no script and no obligation. A few lines is enough to begin — we read every enquiry ourselves and reply within one working day.',
-
-      waText: 'Hello Alma — I would like to ask about a home assessment for a family member.',
+      ctH2: 'Tell us how we can help. We’ll be right there.',
+      waText: 'Hello Alma — I would like to ask about helping a family member at home.',
       perspective: 'For a parent or relative'
     }
   };
 
-  /* -------------------------------------------------------------- toggle -- */
-  var mode = 'self';
+  /* ---------------------------------------------------------------- copy IO */
+  var mode = 'self', first = true;
   var swaps = Array.prototype.slice.call(document.querySelectorAll('.swap'));
-  var btns  = Array.prototype.slice.call(document.querySelectorAll('.toggle button'));
-  var first = true;
 
   function paint(m) {
     var c = COPY[m];
@@ -904,16 +883,14 @@ var ALMA_CONFIG = {
     });
     var p = document.getElementById('fPerspective');
     if (p) p.value = c.perspective;
+    var v = document.getElementById('viewingAs');
+    if (v) v.textContent = c.label.toLowerCase();
     updateWa(m);
   }
 
-  function setMode(m) {
-    if (m === mode && !first) return;
+  function setMode(m, animate) {
     mode = m;
-    btns.forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m));
-    });
-    if (first || reduce) { paint(m); first = false; return; }
+    if (first || !animate || reduce) { paint(m); first = false; return; }
     swaps.forEach(function (el) { el.classList.add('out'); });
     setTimeout(function () {
       paint(m);
@@ -923,11 +900,6 @@ var ALMA_CONFIG = {
     }, 260);
   }
 
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
-  });
-
-  /* ------------------------------------------------------------ whatsapp -- */
   function updateWa(m) {
     var num = String(ALMA_CONFIG.WHATSAPP || '').replace(/[^0-9]/g, '');
     var href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(COPY[m].waText);
@@ -937,61 +909,134 @@ var ALMA_CONFIG = {
     });
   }
 
-  setMode('self');
+  /* -------------------------------------------------------------- the gate */
+  var gate = document.getElementById('gate');
+  var gateBtns = Array.prototype.slice.call(gate.querySelectorAll('.gate-opts button'));
+  var chosen = false;
 
-  /* ------------------------------------------------------------- reveals -- */
-  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv:not(.in)'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
-    rvs.forEach(function (el) { io.observe(el); });
-
-    var th = document.getElementById('thread');
-    if (th) {
-      var io2 = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { th.classList.add('in'); io2.unobserve(th); } });
-      }, { threshold: 0.4 });
-      io2.observe(th);
-    }
-  } else {
-    rvs.forEach(function (el) { el.classList.add('in'); });
-    var t2 = document.getElementById('thread'); if (t2) t2.classList.add('in');
+  function openGate() {
+    gate.classList.remove('done');
+    document.body.classList.add('gated');
+    setTimeout(function () { gate.querySelector('.gate-panel').focus(); }, 60);
+  }
+  function closeGate() {
+    gate.classList.add('done');
+    document.body.classList.remove('gated');
   }
 
-  /* ------------------------------------------------------- header + float -- */
+  gateBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setMode(b.getAttribute('data-mode'), chosen);
+      chosen = true;
+      closeGate();
+    });
+  });
+
+  /* keep focus inside the gate while it is open */
+  gate.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = gateBtns;
+    var i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    var next = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 || i === -1 ? 0 : i + 1);
+    f[next].focus();
+  });
+
+  var sw = document.getElementById('switchMode');
+  if (sw) sw.addEventListener('click', openGate);
+
+  setMode('self', false);
+  setTimeout(function () { if (!chosen) gate.querySelector('.gate-panel').focus(); }, 220);
+
+  /* ------------------------------------------------------------- reveals */
+  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else {
+    rvs.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ------------------------------------------- why: the pinned scroll stage */
+  var thesis  = document.getElementById('why');
+  var track   = document.getElementById('whyTrack');
+  var group   = document.getElementById('whyStanzas');
+  var turn    = document.getElementById('whyTurn');
+  var stanzas = Array.prototype.slice.call(document.querySelectorAll('.why-stanzas .stanza'));
+  var staged  = !reduce && window.innerHeight >= 540;
+  if (staged) thesis.classList.add('js-stage');
+
+  function whyScroll() {
+    if (!staged) return;
+    var r = track.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    if (total <= 0) return;
+    var p = clamp(-r.top / total);
+
+    var f = clamp((p - 0.06) / 0.20, 0, 2);           /* which line is lit */
+    stanzas.forEach(function (el, i) {
+      el.style.opacity = (1 - Math.min(1, Math.abs(f - i)) * 0.74).toFixed(3);
+    });
+
+    var out = clamp((p - 0.60) / 0.12);                /* the lines withdraw */
+    group.style.opacity = (1 - out).toFixed(3);
+    group.style.transform = 'translateY(' + (-out * 30).toFixed(1) + 'px)';
+    group.style.pointerEvents = out > 0.9 ? 'none' : '';
+
+    turn.classList.toggle('on', p > 0.68);             /* the answer arrives */
+  }
+
+  /* -------------------------------------------------- how: the lit timeline */
+  var stepsEl = document.getElementById('steps');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+
+  function stepScroll() {
+    var mid = window.innerHeight * 0.62, active = -1;
+    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < mid) active = i; });
+    steps.forEach(function (s, i) { s.classList.toggle('on', i <= active); });
+    if (active < 0) { stepsEl.style.setProperty('--prog', '0px'); return; }
+    var railTop = stepsEl.getBoundingClientRect().top + 14;
+    var n = steps[active].querySelector('.node').getBoundingClientRect();
+    stepsEl.style.setProperty('--prog', Math.max(0, (n.top + n.height / 2) - railTop) + 'px');
+  }
+
+  /* ------------------------------------------------------ header and float */
   var hdr = document.getElementById('hdr');
   var waFloat = document.getElementById('waFloat');
+  var dark = [thesis, document.querySelector('.ftr')];
+
+  function coversY(py) {
+    for (var i = 0; i < dark.length; i++) {
+      if (!dark[i]) continue;
+      var r = dark[i].getBoundingClientRect();
+      if (r.top <= py && r.bottom >= py) return true;
+    }
+    return false;
+  }
+
   var ticking = false;
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
     hdr.classList.toggle('stuck', y > 24);
     waFloat.classList.toggle('show', y > window.innerHeight * 0.55);
-
-    var dark = [document.querySelector('.thesis'), document.querySelector('.ftr')];
-    function coversY(py) {
-      for (var i = 0; i < dark.length; i++) {
-        if (!dark[i]) continue;
-        var r = dark[i].getBoundingClientRect();
-        if (r.top <= py && r.bottom >= py) return true;
-      }
-      return false;
-    }
     hdr.classList.toggle('on-dark', coversY(34));
     waFloat.classList.toggle('on-dark', coversY(window.innerHeight - 46));
+    whyScroll();
+    stepScroll();
     ticking = false;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+  window.addEventListener('resize', function () { onScroll(); }, { passive: true });
   onScroll();
 
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ---------------------------------------------------------------- form -- */
+  /* ------------------------------------------------------------------ form */
   var form = document.getElementById('enquiry');
   var thanks = document.getElementById('thanks');
   var errBox = document.getElementById('formErr');
@@ -1001,234 +1046,214 @@ var ALMA_CONFIG = {
     if (ALMA_CONFIG.FORMSPREE && ALMA_CONFIG.FORMSPREE !== 'YOUR_FORM_ID') {
       form.setAttribute('action', 'https://formspree.io/f/' + ALMA_CONFIG.FORMSPREE);
     }
-
-    function fail(msg) {
-      errBox.textContent = msg;
-      errBox.classList.add('show');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send this to Alma';
-    }
-
+    var fail = function (msg) {
+      errBox.textContent = msg; errBox.classList.add('show');
+      submitBtn.disabled = false; submitBtn.textContent = 'Send this to Alma';
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       errBox.classList.remove('show');
-
-      var name = document.getElementById('fName');
-      var email = document.getElementById('fEmail');
+      var name = document.getElementById('fName'), email = document.getElementById('fEmail');
       if (!name.value.trim()) { fail('Please tell us your name so we know who we are writing to.'); name.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { fail('That email address does not look quite right — could you check it?'); email.focus(); return; }
-
       if (form.getAttribute('action').indexOf('YOUR_FORM_ID') > -1) {
-        fail('The form is not connected yet. Add your Formspree ID to ALMA_CONFIG at the top of the page source.');
-        return;
+        fail('The form is not connected yet. Add your Formspree ID to ALMA_CONFIG at the top of the page source.'); return;
       }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending…';
-
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      }).then(function (r) {
-        if (!r.ok) throw new Error('bad status');
-        form.style.display = 'none';
-        thanks.classList.add('show');
-        thanks.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      }).catch(function () {
-        fail('Something went wrong sending that. Please try again, or message us on WhatsApp and we will pick it up straight away.');
-      });
+      submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad status');
+          form.style.display = 'none';
+          thanks.classList.add('show');
+          thanks.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        })
+        .catch(function () {
+          fail('Something went wrong sending that. Please try again, or message us on WhatsApp and we will pick it up straight away.');
+        });
     });
   }
 
   /* ==========================================================================
-     HERO ARTWORK
-     A canvas standing in for the film we did not shoot.
-     Nine contour lines breathe between two states on a slow 42-second cycle:
+     THE ARTWORK
+     One drawing routine, two instances. Nine contour lines move between two
+     states: an open rolling field, and the same nine lines gathered into
+     nested arches on a shared floor. A warm light travels with them.
 
-        THE FIELD  — a wide, rolling, open horizon. Distance. Freedom.
-        THE HOME   — the same nine lines gather into nested arches. Shelter.
-
-     A single warm light travels with them: high and broad over the field,
-     descending to sit at the centre of the arches like a lamp left on.
-     Dust drifts through it. Nothing here is an image file.
+     The hero runs the full journey in the light. The dark section below it
+     keeps the arches, drawn in light on night, so the two read as one picture
+     continuing through the fold.
      ========================================================================= */
-  var cv = document.getElementById('heroCanvas');
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d');
+  var S = 88, N = 9, ARCH_CX = 0.605;
 
-  var W = 0, H = 0, DPR = 1;
-  var N = 9;            // contour lines
-  var S = 88;           // samples per line
-  var grad = null;
-  var motes = [];
-  var CYCLE = 42000;
-
-  function resize() {
-    var r = cv.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(1, Math.round(r.width));
-    H = Math.max(1, Math.round(r.height));
-    cv.width = W * DPR; cv.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-    grad = ctx.createLinearGradient(0, 0, W, 0);
-    grad.addColorStop(0.00, 'rgba(28,36,32,0)');
-    grad.addColorStop(0.16, 'rgba(28,36,32,1)');
-    grad.addColorStop(0.84, 'rgba(28,36,32,1)');
-    grad.addColorStop(1.00, 'rgba(28,36,32,0)');
-
-    motes = [];
-    var count = W < 700 ? 16 : 30;
-    for (var i = 0; i < count; i++) {
-      motes.push({
-        x: Math.random(), y: Math.random(),
-        r: 0.6 + Math.random() * 1.5,
-        a: 0.10 + Math.random() * 0.26,
-        vx: (Math.random() - 0.5) * 0.000012,
-        vy: -(0.000004 + Math.random() * 0.000013)
-      });
-    }
-  }
-
-  /* One shared landform, so the bands are strata and never cross each other.
-     A whisper of phase drift per band gives parallax without tangling. */
   function land(u, t) {
     var ph = t * 0.30;
     return Math.sin(u * Math.PI * 2 * 0.85 + 0.55 + ph) * 0.58
          + Math.sin(u * Math.PI * 2 * 1.75 + 2.35 + ph * 0.6) * 0.27
          + Math.sin(u * Math.PI * 2 * 0.42 + 4.10) * 0.34;
   }
-
-  /* the open field: a receding horizon, held to the lower half of the frame */
-  function fieldY(t, u) {
-    var base = H * (0.505 + t * 0.478);
-    var amp  = H * (0.036 + t * 0.020);
-    return base - amp * land(u, t);
-  }
-
-  /* the home: the same bands gather into nested arches on a shared floor */
-  var ARCH_CX = 0.605;   /* set right of the type column, so copy stays clean */
-  function homeY(t, u) {
-    var floorY = H * (0.985 + t * 0.020);
-    var rx = 0.070 + t * 0.300;
-    var hh = H * (0.140 + t * 0.560);
+  function fieldY(H, t, u) { return H * (0.505 + t * 0.478) - H * (0.036 + t * 0.020) * land(u, t); }
+  function homeY(H, t, u) {
+    var floorY = H * (0.985 + t * 0.020), rx = 0.070 + t * 0.300, hh = H * (0.140 + t * 0.560);
     var d = (u - ARCH_CX) / rx;
     if (d <= -1 || d >= 1) return floorY;
     return floorY - hh * Math.pow(Math.cos(d * Math.PI / 2), 0.8);
   }
 
-  function smoothstep(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
+  function makeArt(cv, cfg) {
+    if (!cv || !cv.getContext) return null;
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0, DPR = 1, grad = null, motes = [];
 
-  /* 0 = field, 1 = home — with long, still holds at each end */
-  function phase(p) {
-    if (p < 0.14) return 0;
-    if (p < 0.44) return smoothstep((p - 0.14) / 0.30);
-    if (p < 0.62) return 1;
-    if (p < 0.94) return 1 - smoothstep((p - 0.62) / 0.32);
-    return 0;
-  }
+    function resize() {
+      var r = cv.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      cv.width = W * DPR; cv.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0.00, 'rgba(' + cfg.stroke + ',0)');
+      grad.addColorStop(0.16, 'rgba(' + cfg.stroke + ',1)');
+      grad.addColorStop(0.84, 'rgba(' + cfg.stroke + ',1)');
+      grad.addColorStop(1.00, 'rgba(' + cfg.stroke + ',0)');
+      motes = [];
+      var n = W < 700 ? Math.round(cfg.motes * 0.55) : cfg.motes;
+      for (var i = 0; i < n; i++) {
+        motes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.5,
+          a: 0.10 + Math.random() * 0.26, vx: (Math.random() - 0.5) * 0.000012,
+          vy: -(0.000004 + Math.random() * 0.000013) });
+      }
+    }
 
-  function lerp(a, b, k) { return a + (b - a) * k; }
+    function draw(now) {
+      var k = cfg.kOf(now);
+      var L = cfg.lightOf(now, k, W, H);
+      ctx.clearRect(0, 0, W, H);
 
-  function draw(now) {
-    var p = (now % CYCLE) / CYCLE;
-    var k = phase(p);
+      var amb = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r);
+      amb.addColorStop(0.00, 'rgba(' + cfg.glow + ',' + L.a0.toFixed(3) + ')');
+      amb.addColorStop(0.45, 'rgba(' + cfg.glow + ',' + L.a1.toFixed(3) + ')');
+      amb.addColorStop(1.00, 'rgba(' + cfg.glow + ',0)');
+      ctx.fillStyle = amb; ctx.fillRect(0, 0, W, H);
 
-    ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = grad; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (var i = 0; i < N; i++) {
+        var t = i / (N - 1);
+        var breath = reduce ? 0 : Math.sin(now * 0.00019 + i * 0.85) * H * 0.006;
+        var xs = [], ys = [];
+        for (var s = 0; s < S; s++) {
+          var u = s / (S - 1);
+          ys.push(lerp(fieldY(H, t, u), homeY(H, t, u), k) + breath * (0.35 + t * 0.9));
+          xs.push(u * W);
+        }
+        ctx.globalAlpha = cfg.aBase + t * cfg.aSpan;
+        ctx.lineWidth = cfg.lw + t * 0.55;
+        ctx.beginPath(); ctx.moveTo(xs[0], ys[0]);
+        for (var j = 1; j < S - 1; j++) {
+          ctx.quadraticCurveTo(xs[j], ys[j], (xs[j] + xs[j + 1]) / 2, (ys[j] + ys[j + 1]) / 2);
+        }
+        ctx.quadraticCurveTo(xs[S - 2], ys[S - 2], xs[S - 1], ys[S - 1]);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
 
-    /* ambient warmth — broad over the field, gathered at the hearth */
-    var lx = lerp(0.755, 0.605, k) * W;
-    var ly = lerp(0.205, 0.575, k) * H;
-    var lr = lerp(0.62, 0.44, k) * Math.max(W, H);
-    var amb = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
-    amb.addColorStop(0.00, 'rgba(236,196,128,' + lerp(0.34, 0.42, k).toFixed(3) + ')');
-    amb.addColorStop(0.45, 'rgba(226,183,131,' + lerp(0.13, 0.17, k).toFixed(3) + ')');
-    amb.addColorStop(1.00, 'rgba(226,183,131,0)');
-    ctx.fillStyle = amb;
-    ctx.fillRect(0, 0, W, H);
-
-    /* the contours */
-    ctx.strokeStyle = grad;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    for (var i = 0; i < N; i++) {
-      var t = i / (N - 1);
-      var breath = reduce ? 0 : Math.sin(now * 0.00019 + i * 0.85) * H * 0.006;
-
-      var xs = [], ys = [];
-      for (var s = 0; s < S; s++) {
-        var u = s / (S - 1);
-        var y = lerp(fieldY(t, u), homeY(t, u), k) + breath * (0.35 + t * 0.9);
-        xs.push(u * W); ys.push(y);
+      if (L.core > 0) {
+        var cr = L.core * Math.min(W, H);
+        var core = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, cr * 3.4);
+        core.addColorStop(0.00, 'rgba(255,243,222,' + L.coreA.toFixed(3) + ')');
+        core.addColorStop(0.26, 'rgba(246,214,158,' + (L.coreA * 0.46).toFixed(3) + ')');
+        core.addColorStop(1.00, 'rgba(240,200,140,0)');
+        ctx.fillStyle = core;
+        ctx.beginPath(); ctx.arc(L.x, L.y, cr * 3.4, 0, Math.PI * 2); ctx.fill();
       }
 
-      ctx.globalAlpha = 0.13 + t * 0.25;
-      ctx.lineWidth = 0.9 + t * 0.55;
-      ctx.beginPath();
-      ctx.moveTo(xs[0], ys[0]);
-      for (var j = 1; j < S - 1; j++) {
-        ctx.quadraticCurveTo(xs[j], ys[j], (xs[j] + xs[j + 1]) / 2, (ys[j] + ys[j + 1]) / 2);
+      for (var m2 = 0; m2 < motes.length; m2++) {
+        var m = motes[m2];
+        if (!reduce) {
+          m.x += m.vx * 16; m.y += m.vy * 16;
+          if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
+          if (m.x < -0.02) m.x = 1.02; else if (m.x > 1.02) m.x = -0.02;
+        }
+        var mx = m.x * W, my = m.y * H;
+        var d2 = Math.sqrt((mx - L.x) * (mx - L.x) + (my - L.y) * (my - L.y));
+        ctx.globalAlpha = m.a * (0.25 + Math.max(0, 1 - d2 / (L.r * 0.75)) * 0.9) * cfg.moteA;
+        ctx.fillStyle = cfg.moteC;
+        ctx.beginPath(); ctx.arc(mx, my, m.r, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.quadraticCurveTo(xs[S - 2], ys[S - 2], xs[S - 1], ys[S - 1]);
-      ctx.stroke();
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
 
-    /* the light itself, sitting over the lines */
-    var cr = lerp(0.075, 0.052, k) * Math.min(W, H);
-    var core = ctx.createRadialGradient(lx, ly, 0, lx, ly, cr * 3.4);
-    core.addColorStop(0.00, 'rgba(255,243,222,' + lerp(0.80, 0.88, k).toFixed(3) + ')');
-    core.addColorStop(0.26, 'rgba(246,214,158,0.40)');
-    core.addColorStop(1.00, 'rgba(240,200,140,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.arc(lx, ly, cr * 3.4, 0, Math.PI * 2);
-    ctx.fill();
-
-    /* dust */
-    for (var mI = 0; mI < motes.length; mI++) {
-      var m = motes[mI];
-      if (!reduce) {
-        m.x += m.vx * 16; m.y += m.vy * 16;
-        if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
-        if (m.x < -0.02) m.x = 1.02; else if (m.x > 1.02) m.x = -0.02;
+    var running = true, raf = null;
+    function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
+    resize();
+    if (reduce) { draw(0); }
+    else {
+      raf = requestAnimationFrame(loop);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(loop); }
+            else if (!e.isIntersecting && running) { running = false; if (raf) cancelAnimationFrame(raf); }
+          });
+        }, { threshold: 0 }).observe(cv);
       }
-      var mx = m.x * W, my = m.y * H;
-      var dist = Math.sqrt((mx - lx) * (mx - lx) + (my - ly) * (my - ly));
-      var near = Math.max(0, 1 - dist / (lr * 0.75));
-      ctx.globalAlpha = m.a * (0.25 + near * 0.9);
-      ctx.fillStyle = 'rgb(198,152,88)';
-      ctx.beginPath();
-      ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-      ctx.fill();
     }
-    ctx.globalAlpha = 1;
+    return { resize: function () { resize(); if (reduce) draw(0); } };
   }
 
-  var running = true, raf = null;
-  function loop(now) { if (!running) return; draw(now); raf = requestAnimationFrame(loop); }
-
-  resize();
-  if (reduce) {
-    draw(0);
-  } else {
-    raf = requestAnimationFrame(loop);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(loop); }
-          else if (!e.isIntersecting && running) { running = false; if (raf) cancelAnimationFrame(raf); }
-        });
-      }, { threshold: 0 }).observe(cv);
-    }
+  /* ---- the hero: 2s of open field, then the long gather and the long return */
+  var F_HOLD = 2000, MORPH = 11000, H_HOLD = 8000, CYCLE = F_HOLD + MORPH + H_HOLD + MORPH;
+  function heroK(now) {
+    var t = now % CYCLE;
+    if (t < F_HOLD) return 0;
+    t -= F_HOLD;
+    if (t < MORPH) return smoothstep(t / MORPH);
+    t -= MORPH;
+    if (t < H_HOLD) return 1;
+    return 1 - smoothstep((t - H_HOLD) / MORPH);
   }
+
+  var heroArt = makeArt(document.getElementById('heroCanvas'), {
+    stroke: '28,36,32', glow: '232,190,124', aBase: 0.13, aSpan: 0.25, lw: 0.9,
+    motes: 30, moteA: 1, moteC: 'rgb(198,152,88)',
+    kOf: heroK,
+    lightOf: function (now, k, W, H) {
+      var wx = Math.sin(now * 0.00042) * 0.058 + Math.sin(now * 0.00027 + 1.7) * 0.036;
+      var wy = Math.cos(now * 0.00035 + 0.6) * 0.048 + Math.sin(now * 0.00051) * 0.024;
+      var pulse = 1 + 0.07 * Math.sin(now * 0.0004 + 2.1);
+      return {
+        x: (lerp(0.755, ARCH_CX, k) + wx) * W,
+        y: (lerp(0.200, 0.560, k) + wy) * H,
+        r: lerp(0.62, 0.46, k) * Math.max(W, H) * pulse,
+        a0: lerp(0.34, 0.44, k), a1: lerp(0.13, 0.18, k),
+        core: lerp(0.075, 0.052, k), coreA: lerp(0.80, 0.90, k)
+      };
+    }
+  });
+
+  /* ---- the dark section: the same arches, drawn in light on night */
+  var whyArt = makeArt(document.getElementById('whyCanvas'), {
+    stroke: '240,234,221', glow: '196,146,76', aBase: 0.045, aSpan: 0.075, lw: 0.8,
+    motes: 16, moteA: 0.5, moteC: 'rgb(226,196,150)',
+    kOf: function (now) { return 0.86 + 0.13 * Math.sin(now * 0.00007); },
+    lightOf: function (now, k, W, H) {
+      var wx = Math.sin(now * 0.00019 + 0.4) * 0.075;
+      var wy = Math.cos(now * 0.00015 + 1.2) * 0.06;
+      return {
+        x: (0.635 + wx) * W, y: (0.42 + wy) * H,
+        r: 0.72 * Math.max(W, H),
+        a0: 0.155, a1: 0.06, core: 0, coreA: 0
+      };
+    }
+  });
 
   var rt = null;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { resize(); if (reduce) draw(0); }, 160);
+    rt = setTimeout(function () {
+      if (heroArt) heroArt.resize();
+      if (whyArt) whyArt.resize();
+      onScroll();
+    }, 160);
   }, { passive: true });
 
 })();
